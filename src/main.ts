@@ -15,7 +15,7 @@ import {
   TUBE_THEMES,
   TubeState
 } from './engine/types';
-import { purchaseRemoveAds, showInterstitialIfDue, showRewardedAd } from './services/ads';
+import { initAds, purchaseRemoveAds, showInterstitialIfDue, showRewardedAd } from './services/ads';
 import { loadProgress, PlayerProgress, saveProgress } from './state/storage';
 import { feedback } from './utils/feedback';
 
@@ -479,4 +479,5 @@ function renderModal(): void {
   }
 }
 
+initAds(progress.adsRemoved);
 render();

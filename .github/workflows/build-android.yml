@@ -31,19 +31,32 @@ jobs:
       - name: Run unit tests
         run: npm test
 
-      - name: Build web app
+      - name: Build web app (Test Ads for APK)
+        env:
+          VITE_ADMOB_TESTING: 'true'
         run: npm run build
 
-      - name: Sync Capacitor Android
+      - name: Sync Capacitor Android (APK)
         run: npx cap sync android
 
-      - name: Build Installable APK
+      - name: Build Installable APK (Test Ads)
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Build Release AAB
+      - name: Build web app (Production Paid Ads for AAB)
+        env:
+          VITE_ADMOB_TESTING: 'false'
+          VITE_ADMOB_BANNER_ID: ${{ secrets.VITE_ADMOB_BANNER_ID }}
+          VITE_ADMOB_INTERSTITIAL_ID: ${{ secrets.VITE_ADMOB_INTERSTITIAL_ID }}
+          VITE_ADMOB_REWARDED_ID: ${{ secrets.VITE_ADMOB_REWARDED_ID }}
+        run: npm run build
+
+      - name: Sync Capacitor Android (AAB)
+        run: npx cap sync android
+
+      - name: Build Release AAB (Paid Ads)
         working-directory: android
         run: ./gradlew bundleRelease
 
