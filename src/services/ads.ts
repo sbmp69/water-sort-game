@@ -22,10 +22,10 @@ const TEST_IDS = {
 
 // Production Ad Unit IDs (replace placeholders or pass via VITE_ADMOB_* env vars)
 const PROD_IDS = {
-  banner: import.meta.env.VITE_ADMOB_BANNER_ID || 'ca-app-pub-XXXXXXXXXXXXXXXX/BANNER_ID',
+  banner: import.meta.env.VITE_ADMOB_BANNER_ID || 'ca-app-pub-8386051374466236/4557144212',
   interstitial:
-    import.meta.env.VITE_ADMOB_INTERSTITIAL_ID || 'ca-app-pub-XXXXXXXXXXXXXXXX/INTERSTITIAL_ID',
-  rewarded: import.meta.env.VITE_ADMOB_REWARDED_ID || 'ca-app-pub-XXXXXXXXXXXXXXXX/REWARDED_ID'
+    import.meta.env.VITE_ADMOB_INTERSTITIAL_ID || 'ca-app-pub-8386051374466236/7865833839',
+  rewarded: import.meta.env.VITE_ADMOB_REWARDED_ID || 'ca-app-pub-8386051374466236/5480535614'
 };
 
 const AD_UNITS = IS_TESTING ? TEST_IDS : PROD_IDS;
